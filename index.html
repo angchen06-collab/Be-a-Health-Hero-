@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be a Health Hero! 成為健康小尖兵</title>
+  <style>
+    :root {
+      --bg: #fffdf5;
+      --card: #ffffff;
+      --ink: #2b3445;
+      --muted: #64748b;
+      --primary: #ff8c42;
+      --primary-dark: #e67328;
+      --secondary: #38bdf8;
+      --secondary-dark: #0284c7;
+      --green: #22c55e;
+      --green-bg: #dcfce7;
+      --red: #ef4444;
+      --red-bg: #fee2e2;
+      --yellow: #fbbf24;
+      --yellow-bg: #fef3c7;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(43, 52, 69, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Rounded Mplus 1c", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(251, 191, 36, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(56, 189, 248, 0.14) 0%, transparent 35%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #f1ead8;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--ink);
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+    .brand:hover { background: #fef3c7; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .pill-btn:hover { border-color: var(--secondary); }
+    .pill-btn.active {
+      background: #e0f2fe;
+      border-color: var(--secondary);
+      color: #0369a1;
+    }
+    .pill-btn.zh-on {
+      background: #fef3c7;
+      border-color: var(--yellow);
+      color: #92400e;
+    }
+
+    .student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 2px solid #ddd6fe;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Login Card */
+    .login-card {
+      max-width: 480px;
+      margin: 28px auto;
+      background: #fff;
+      border: 4px solid #fde68a;
+      border-radius: 28px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+    }
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border);
+      font-size: 1.05rem;
+      font-family: inherit;
+      font-weight: 700;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--primary); }
+
+    /* Hidden Chinese system */
+    .zh-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .zh-text {
+      display: none;
+      color: #475569;
+      font-weight: 700;
+      background: #fef9c3;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    body.show-all-zh .zh-text,
+    .zh-wrap.revealed .zh-text {
+      display: inline-block;
+      animation: fadeIn 0.2s ease;
+    }
+    .zh-toggle-mini {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+    }
+    .zh-toggle-mini:hover { background: #fef3c7; border-color: var(--yellow); color: #92400e; }
+    body.show-all-zh .zh-toggle-mini { display: none; }
+
+    /* Audio button */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 0 var(--secondary-dark);
+      flex-shrink: 0;
+    }
+    .speak-btn:hover { background: #0ea5e9; }
+    .speak-btn.speaking {
+      background: var(--primary);
+      box-shadow: 0 4px 0 var(--primary-dark);
+      animation: pulse 0.8s infinite;
+    }
+    .speak-btn.icon-only {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      font-size: 1.25rem;
+    }
+
+    /* Record button */
+    .rec-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f43f5e;
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 0 #be123c;
+    }
+    .rec-btn.recording {
+      background: #dc2626;
+      animation: pulse 0.7s infinite;
+    }
+
+    /* Home Screen */
+    .hero-card {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef9c3 100%);
+      border: 3px solid #fde68a;
+      border-radius: 28px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: #ea580c;
+      margin: 0 0 6px;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #475569;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid #fde68a;
+      font-weight: 800;
+      color: #b45309;
+      margin-top: 6px;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .mission-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .mission-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+    .mission-card.completed {
+      border-color: var(--green);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .mission-badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #c2410c;
+      align-self: flex-start;
+    }
+    .mission-card.completed .mission-badge-tag {
+      background: var(--green-bg);
+      color: #15803d;
+    }
+
+    .mission-icon { font-size: 2.6rem; line-height: 1; }
+    .mission-en { font-size: 1.25rem; font-weight: 900; color: var(--ink); margin: 0; }
+    .mission-start-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+    .mission-card.completed .mission-start-btn {
+      background: var(--green);
+      box-shadow: 0 4px 0 #16a34a;
+    }
+
+    /* Mission View */
+    .mission-header {
+      background: #fff;
+      border: 3px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    /* Word Box */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .vocab-card {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .vocab-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
+    .vocab-emoji { font-size: 3rem; line-height: 1.1; }
+    .vocab-word { font-size: 1.45rem; font-weight: 900; color: var(--ink); }
+
+    .sentence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .sentence-card {
+      background: #fff;
+      border: 3px solid #bae6fd;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .sentence-en {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .dots { display: flex; gap: 8px; }
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #e2e8f0;
+    }
+    .dot.done { background: var(--green); }
+    .dot.current { background: var(--primary); transform: scale(1.2); }
+
+    .question-box {
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .question-scene {
+      font-size: 2.6rem;
+      background: #fff;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .question-en {
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .option-card {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    .option-card:hover { border-color: var(--secondary); }
+    .option-card.correct { border-color: var(--green); background: var(--green-bg); }
+    .option-card.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      animation: shake 0.35s ease;
+    }
+    .option-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .option-emoji { font-size: 2.2rem; flex-shrink: 0; }
+    .option-en { font-size: 1.15rem; font-weight: 800; color: var(--ink); text-align: left; }
+    .option-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1.5px dashed #e2e8f0;
+    }
+
+    /* Practice Reveal & Recorder */
+    .practice-reveal {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+      border: 3px solid #6ee7b7;
+      border-radius: 22px;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    .practice-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #047857;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .practice-item {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border: 2px solid #a7f3d0;
+    }
+    .practice-en {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .recorder-box {
+      background: #fff;
+      border: 2.5px dashed #f43f5e;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    /* Summary & Certificate */
+    .summary-card, .cert-card {
+      background: #fff;
+      border: 4px solid #fde68a;
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      border: 3px solid #f59e0b;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #b45309;
+      margin: 10px 0 18px;
+    }
+    .summary-row {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cert-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .cert-badge {
+      background: #fff;
+      border: 2.5px solid #fde68a;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-weight: 800;
+    }
+    .cert-badge.earned {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" onclick="goHome()">
+      <span>🛡️</span>
+      <span>Be a Health Hero!</span>
+    </button>
+    <div class="controls" id="topbar-controls"></div>
+  </header>
+
+  <main id="app" class="container"></main>
+  <div id="modal-root"></div>
+
+  <script>
+    // 教師若已部署 Google Apps Script Web App，可將網址貼在下方引號中，或透過右上角「⚙️ 教師設定」設定
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkA7qyJO8KM7RaDCDSglu1rhBy8DUobS_D1DuV4bfFYMoeeB4qz4e25nNA66t9omT3/exec";
+
+    // ========= 6 Missions Data =========
+    const MISSIONS = [
+      {
+        id: 1,
+        emoji: "🧹",
+        enTitle: "Mission 1: Campus Cleanliness",
+        zhTitle: "任務一：校園整潔",
+        vocab: [
+          { en: "School", zh: "學校", emoji: "🏫" },
+          { en: "Mop", zh: "拖地", emoji: "🧹" },
+          { en: "Clean", zh: "乾淨 / 清理", emoji: "✨" },
+          { en: "Desk", zh: "桌子", emoji: "🪑" },
+          { en: "Sweep", zh: "掃地", emoji: "🧹" },
+          { en: "Water", zh: "水", emoji: "💧" }
+        ],
+        keySentences: [
+          { en: "What do we do at school in the morning?", zh: "我們早上到學校會做什麼？" },
+          { en: "We clean the desk. We sweep the floor.", zh: "我們會清理桌子、掃地。" },
+          { en: "We mop the floor.", zh: "我們拖地。" }
+        ],
+        questions: [
+          {
+            scene: "🏫",
+            qEn: "What do we do at school in the morning?",
+            qZh: "我們早上到學校會做什麼？",
+            options: [
+              { emoji: "🧹", en: "We clean the desk. We sweep the floor.", zh: "我們會清理桌子、掃地。", correct: true },
+              { emoji: "😴", en: "We sleep on the desk.", zh: "我們在桌子上睡覺。", correct: false }
+            ],
+            practice: [
+              { en: "We clean the desk.", zh: "我們清理桌子。" },
+              { en: "We sweep the floor.", zh: "我們掃地。" }
+            ]
+          },
+          {
+            scene: "🪑",
+            qEn: "Look at the desk. What should we do?",
+            qZh: "看看這張桌子，我們應該做什麼？",
+            options: [
+              { emoji: "✨", en: "We clean the desk.", zh: "我們清理桌子。", correct: true },
+              { emoji: "🎨", en: "We draw on the desk.", zh: "我們在桌子上畫畫。", correct: false }
+            ],
+            practice: [
+              { en: "We clean the desk.", zh: "我們清理桌子。" }
+            ]
+          },
+          {
+            scene: "🧹",
+            qEn: "How do we keep the floor clean?",
+            qZh: "我們怎麼保持地板乾淨？",
+            options: [
+              { emoji: "🧹", en: "We sweep the floor.", zh: "我們掃地。", correct: true },
+              { emoji: "💦", en: "We spill water on the floor.", zh: "我們把水倒在地上。", correct: false }
+            ],
+            practice: [
+              { en: "We sweep the floor.", zh: "我們掃地。" }
+            ]
+          },
+          {
+            scene: "🪣",
+            qEn: "What do we do with water and a mop?",
+            qZh: "我們用水和拖把做什麼？",
+            options: [
+              { emoji: "✨", en: "We mop the floor.", zh: "我們拖地。", correct: true },
+              { emoji: "🏊", en: "We play with water.", zh: "我們玩水。", correct: false }
+            ],
+            practice: [
+              { en: "We mop the floor.", zh: "我們拖地。" }
+            ]
+          },
+          {
+            scene: "✨",
+            qEn: "Is our school clean now?",
+            qZh: "我們的學校現在乾淨嗎？",
+            options: [
+              { emoji: "👍", en: "Yes, our school is clean!", zh: "是的，我們的學校很乾淨！", correct: true },
+              { emoji: "👎", en: "No, it is messy.", zh: "不，這裡亂七八糟。", correct: false }
+            ],
+            practice: [
+              { en: "Our school is clean!", zh: "我們的學校很乾淨！" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        emoji: "♻️",
+        enTitle: "Mission 2: Garbage Sorting",
+        zhTitle: "任務二：垃圾分類",
+        vocab: [
+          { en: "Garbage / Trash", zh: "垃圾", emoji: "🗑️" },
+          { en: "Plastic", zh: "塑膠", emoji: "🧴" },
+          { en: "Paper", zh: "紙類", emoji: "📰" },
+          { en: "Bin", zh: "垃圾桶", emoji: "🚮" },
+          { en: "Recycle", zh: "回收", emoji: "♻️" },
+          { en: "Reuse", zh: "重複使用", emoji: "🛍️" },
+          { en: "Reduce", zh: "減少", emoji: "🌱" },
+          { en: "Protect", zh: "保護", emoji: "🌍" }
+        ],
+        keySentences: [
+          { en: "What can we do to protect the Earth?", zh: "我們可以怎麼保護地球？" },
+          { en: "We can recycle garbage/trash.", zh: "我們回收垃圾。" },
+          { en: "We can reuse things.", zh: "我們可以重複使用東西。" },
+          { en: "We can reduce trash.", zh: "我們可以減少垃圾。" }
+        ],
+        questions: [
+          {
+            scene: "🌍",
+            qEn: "What can we do to protect the Earth?",
+            qZh: "我們可以怎麼保護地球？",
+            options: [
+              { emoji: "♻️", en: "We can recycle garbage/trash.", zh: "我們可以回收垃圾。", correct: true },
+              { emoji: "🗑️", en: "We can throw trash on the floor.", zh: "我們把垃圾丟在地上。", correct: false }
+            ],
+            practice: [
+              { en: "We can recycle garbage and trash.", zh: "我們可以回收垃圾。" }
+            ]
+          },
+          {
+            scene: "🛍️",
+            qEn: "We bring our own bag and bottle. What is this?",
+            qZh: "我們自備購物袋和水壺，這是哪一種環保行動？",
+            options: [
+              { emoji: "🛍️", en: "We can reuse things.", zh: "我們可以重複使用東西。", correct: true },
+              { emoji: "🌊", en: "We throw things away.", zh: "我們把東西丟掉。", correct: false }
+            ],
+            practice: [
+              { en: "We can reuse things.", zh: "我們可以重複使用東西。" }
+            ]
+          },
+          {
+            scene: "🌱",
+            qEn: "How can we make less garbage?",
+            qZh: "我們要怎麼讓垃圾變少？",
+            options: [
+              { emoji: "🌱", en: "We can reduce trash.", zh: "我們可以減少垃圾。", correct: true },
+              { emoji: "🛍️", en: "Use more plastic bags.", zh: "用更多塑膠袋。", correct: false }
+            ],
+            practice: [
+              { en: "We can reduce trash.", zh: "我們可以減少垃圾。" }
+            ]
+          },
+          {
+            scene: "🧴",
+            qEn: "Which bin is for a plastic bottle?",
+            qZh: "塑膠寶特瓶要丟進哪一個桶子？",
+            options: [
+              { emoji: "🟡", en: "The plastic/bottles bin.", zh: "黃色塑膠／寶特瓶回收桶。", correct: true },
+              { emoji: "🔵", en: "The paper bin.", zh: "藍色紙類回收桶。", correct: false }
+            ],
+            practice: [
+              { en: "We can recycle plastic.", zh: "我們可以回收塑膠。" }
+            ]
+          },
+          {
+            scene: "🍌",
+            qEn: "Where does general garbage/trash go?",
+            qZh: "一般垃圾要丟進哪一個桶子？",
+            options: [
+              { emoji: "🔴", en: "The general garbage/trash bin.", zh: "紅色一般垃圾桶。", correct: true },
+              { emoji: "🔵", en: "The paper bin.", zh: "藍色紙類回收桶。", correct: false }
+            ],
+            practice: [
+              { en: "We can recycle, reuse, and reduce trash.", zh: "我們可以回收、重複使用和減少垃圾。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        emoji: "🪥",
+        enTitle: "Mission 3: Hygiene Habits",
+        zhTitle: "任務三：衛生習慣",
+        vocab: [
+          { en: "Wash", zh: "洗", emoji: "🫧" },
+          { en: "Hands", zh: "手", emoji: "🖐️" },
+          { en: "Brush", zh: "刷", emoji: "🪥" },
+          { en: "Teeth", zh: "牙齒", emoji: "🦷" },
+          { en: "Tissue", zh: "衛生紙", emoji: "🧻" }
+        ],
+        keySentences: [
+          { en: "Wash hands any time.", zh: "請隨時洗手。" },
+          { en: "Brush teeth after eating and before sleeping every day.", zh: "每天餐後、睡前刷牙。" },
+          { en: "Don't waste tissue.", zh: "不浪費衛生紙。" }
+        ],
+        questions: [
+          {
+            scene: "🫧",
+            qEn: "What good habit should we keep every day?",
+            qZh: "我們每天應該保持什麼好習慣？",
+            options: [
+              { emoji: "🖐️", en: "Wash hands any time.", zh: "請隨時洗手。", correct: true },
+              { emoji: "💧", en: "Play with water.", zh: "玩水。", correct: false }
+            ],
+            practice: [
+              { en: "Wash hands any time.", zh: "請隨時洗手。" }
+            ]
+          },
+          {
+            scene: "🦷",
+            qEn: "When should we brush our teeth?",
+            qZh: "我們什麼時候要刷牙？",
+            options: [
+              { emoji: "🪥", en: "Brush teeth after eating and before sleeping every day.", zh: "每天餐後、睡前刷牙。", correct: true },
+              { emoji: "🍬", en: "Eat candy before sleeping.", zh: "睡前吃糖果。", correct: false }
+            ],
+            practice: [
+              { en: "Brush teeth after eating and before sleeping every day.", zh: "每天餐後、睡前刷牙。" }
+            ]
+          },
+          {
+            scene: "🤧",
+            qEn: "What do we use to wipe our hands or nose?",
+            qZh: "我們用什麼擦手或擦鼻子？",
+            options: [
+              { emoji: "🧻", en: "A tissue.", zh: "衛生紙。", correct: true },
+              { emoji: "🪑", en: "A desk.", zh: "桌子。", correct: false }
+            ],
+            practice: [
+              { en: "Use a tissue.", zh: "使用衛生紙。" }
+            ]
+          },
+          {
+            scene: "🧻",
+            qEn: "What should we remember when using tissue?",
+            qZh: "抽衛生紙時要記得什麼？",
+            options: [
+              { emoji: "1️⃣", en: "Don't waste tissue.", zh: "不浪費衛生紙。", correct: true },
+              { emoji: "🔟", en: "Pull ten tissues!", zh: "一次抽十張！", correct: false }
+            ],
+            practice: [
+              { en: "Don't waste tissue.", zh: "不浪費衛生紙。" }
+            ]
+          },
+          {
+            scene: "😁",
+            qEn: "How do we keep our hands and teeth clean?",
+            qZh: "我們要怎麼保持雙手和牙齒乾淨？",
+            options: [
+              { emoji: "✨", en: "Wash hands and brush teeth every day.", zh: "每天洗手、刷牙。", correct: true },
+              { emoji: "🗓️", en: "Once a year.", zh: "一年一次。", correct: false }
+            ],
+            practice: [
+              { en: "Wash hands any time. Brush teeth every day.", zh: "請隨時洗手，每天刷牙。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        emoji: "🦟",
+        enTitle: "Mission 4: Community Streets",
+        zhTitle: "任務四：社區街道",
+        vocab: [
+          { en: "Street", zh: "街道", emoji: "🛣️" },
+          { en: "Walk", zh: "走路", emoji: "🚶" },
+          { en: "Mosquito", zh: "蚊子", emoji: "🦟" },
+          { en: "Bug", zh: "蟲", emoji: "🐛" },
+          { en: "Safe", zh: "安全", emoji: "🦺" }
+        ],
+        keySentences: [
+          { en: "See trash. Pick it up!", zh: "看到垃圾要撿起。" },
+          { en: "Dirty water. Clean it up!", zh: "清理汙水。" }
+        ],
+        questions: [
+          {
+            scene: "🗑️",
+            qEn: "You see trash on the street. What should you do?",
+            qZh: "在街道上看到垃圾要怎麼做？",
+            options: [
+              { emoji: "🙌", en: "See trash. Pick it up!", zh: "看到垃圾要撿起。", correct: true },
+              { emoji: "🚶", en: "Walk away and leave it.", zh: "直接走掉不管它。", correct: false }
+            ],
+            practice: [
+              { en: "See trash. Pick it up!", zh: "看到垃圾要撿起。" }
+            ]
+          },
+          {
+            scene: "🪴",
+            qEn: "There is dirty water in the flowerpot! What should we do?",
+            qZh: "花盆底盤有汙水！我們應該怎麼做？",
+            options: [
+              { emoji: "🧹", en: "Dirty water. Clean it up!", zh: "清理汙水。", correct: true },
+              { emoji: "🙆", en: "Keep the dirty water.", zh: "把髒水留著。", correct: false }
+            ],
+            practice: [
+              { en: "Dirty water. Clean it up!", zh: "清理汙水。" }
+            ]
+          },
+          {
+            scene: "🦟",
+            qEn: "What grows in dirty standing water?",
+            qZh: "髒髒的積水裡會長出什麼？",
+            options: [
+              { emoji: "🦟", en: "Mosquitoes and bugs.", zh: "蚊子和蟲。", correct: true },
+              { emoji: "📚", en: "Paper and books.", zh: "紙張和書本。", correct: false }
+            ],
+            practice: [
+              { en: "Dirty water. Clean it up!", zh: "清理汙水。" }
+            ]
+          },
+          {
+            scene: "🚶",
+            qEn: "How should we walk on the street?",
+            qZh: "我們在街道上應該怎麼走路？",
+            options: [
+              { emoji: "🦺", en: "Walk safely on the street.", zh: "在街道上安全地走路。", correct: true },
+              { emoji: "🏃", en: "Run fast on the road.", zh: "在馬路上狂奔。", correct: false }
+            ],
+            practice: [
+              { en: "I walk safely on the street.", zh: "我在街道上安全地走路。" }
+            ]
+          },
+          {
+            scene: "✨",
+            qEn: "How do we keep our street clean and safe?",
+            qZh: "我們怎麼讓社區街道乾淨又安全？",
+            options: [
+              { emoji: "✅", en: "Pick up trash and clean dirty water!", zh: "撿起垃圾並清理汙水！", correct: true },
+              { emoji: "❌", en: "Leave trash and dirty water.", zh: "留下垃圾和汙水。", correct: false }
+            ],
+            practice: [
+              { en: "See trash. Pick it up! Dirty water. Clean it up!", zh: "看到垃圾要撿起，清理汙水！" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        emoji: "🐶",
+        enTitle: "Mission 5: Public Spirit",
+        zhTitle: "任務五：公德心",
+        vocab: [
+          { en: "Dog", zh: "狗", emoji: "🐶" },
+          { en: "Poop", zh: "便便", emoji: "💩" },
+          { en: "Park", zh: "停車", emoji: "🅿️" },
+          { en: "Car", zh: "車子", emoji: "🚗" },
+          { en: "Help", zh: "幫忙", emoji: "🤝" }
+        ],
+        keySentences: [
+          { en: "Pick up the poop.", zh: "請撿起狗便便。" },
+          { en: "Do not park here.", zh: "請不要停在這裡。" }
+        ],
+        questions: [
+          {
+            scene: "🐶",
+            qEn: "When you walk your dog, what should you do?",
+            qZh: "遛狗的時候，你應該做什麼？",
+            options: [
+              { emoji: "🛍️", en: "Pick up the poop.", zh: "請撿起狗便便。", correct: true },
+              { emoji: "🚶", en: "Walk away and leave it.", zh: "直接走掉不管它。", correct: false }
+            ],
+            practice: [
+              { en: "Pick up the poop.", zh: "請撿起狗便便。" }
+            ]
+          },
+          {
+            scene: "💩",
+            qEn: "Who is a good dog owner?",
+            qZh: "誰是有公德心的好主人？",
+            options: [
+              { emoji: "✅", en: "The girl who picks up the poop.", zh: "把狗便便撿起來的女孩。", correct: true },
+              { emoji: "❌", en: "The boy who leaves the poop.", zh: "把狗便便留在路上的男孩。", correct: false }
+            ],
+            practice: [
+              { en: "I pick up the dog poop.", zh: "我會撿起狗便便。" }
+            ]
+          },
+          {
+            scene: "🚗",
+            qEn: "The car is on the sidewalk! What do we say?",
+            qZh: "車子停在人行道上了！我們要說什麼？",
+            options: [
+              { emoji: "🚫", en: "Do not park here.", zh: "請不要停在這裡。", correct: true },
+              { emoji: "👍", en: "Park on the sidewalk.", zh: "停在人行道上。", correct: false }
+            ],
+            practice: [
+              { en: "Do not park here.", zh: "請不要停在這裡。" }
+            ]
+          },
+          {
+            scene: "🅿️",
+            qEn: "Where should we park the car?",
+            qZh: "我們應該把車子停在哪裡？",
+            options: [
+              { emoji: "✅", en: "In the parking space.", zh: "停在停車格裡。", correct: true },
+              { emoji: "❌", en: "Block the street.", zh: "擋住街道。", correct: false }
+            ],
+            practice: [
+              { en: "Park the car in the right place.", zh: "把車子停在正確的地方。" }
+            ]
+          },
+          {
+            scene: "🤝",
+            qEn: "Can we help keep our community nice?",
+            qZh: "我們可以幫忙讓社區變得更好嗎？",
+            options: [
+              { emoji: "🙋", en: "Yes, I can help!", zh: "是的，我可以幫忙！", correct: true },
+              { emoji: "🙈", en: "No, I don't care.", zh: "不，我不在乎。", correct: false }
+            ],
+            practice: [
+              { en: "Yes, I can help!", zh: "是的，我可以幫忙！" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        emoji: "🏥",
+        enTitle: "Mission 6: Health Resources",
+        zhTitle: "任務六：健康資源",
+        vocab: [
+          { en: "Nurse", zh: "護理師", emoji: "👩‍⚕️" },
+          { en: "Doctor", zh: "醫生", emoji: "👨‍⚕️" },
+          { en: "Park", zh: "公園", emoji: "🏞️" },
+          { en: "Run", zh: "跑步", emoji: "🏃" },
+          { en: "Healthy", zh: "健康", emoji: "❤️" }
+        ],
+        keySentences: [
+          { en: "I go to the park.", zh: "我去公園。" },
+          { en: "The doctor helps me.", zh: "醫生幫助我。" }
+        ],
+        questions: [
+          {
+            scene: "🏞️",
+            qEn: "Where do we go to run and play?",
+            qZh: "我們去哪裡跑步和運動？",
+            options: [
+              { emoji: "🌳", en: "I go to the park.", zh: "我去公園。", correct: true },
+              { emoji: "🗑️", en: "I go to the trash bin.", zh: "我去垃圾桶。", correct: false }
+            ],
+            practice: [
+              { en: "I go to the park.", zh: "我去公園。" }
+            ]
+          },
+          {
+            scene: "🩺",
+            qEn: "Who helps us at the clinic when we are sick?",
+            qZh: "生病時，在診所誰會幫助我們？",
+            options: [
+              { emoji: "👨‍⚕️", en: "The doctor helps me.", zh: "醫生幫助我。", correct: true },
+              { emoji: "🦟", en: "The mosquito helps me.", zh: "蚊子幫助我。", correct: false }
+            ],
+            practice: [
+              { en: "The doctor helps me.", zh: "醫生幫助我。" }
+            ]
+          },
+          {
+            scene: "🏫",
+            qEn: "If you get hurt at school, who helps you?",
+            qZh: "如果在學校受傷了，健康中心誰會幫助你？",
+            options: [
+              { emoji: "👩‍⚕️", en: "The nurse helps me.", zh: "護理師幫助我。", correct: true },
+              { emoji: "🚗", en: "The car helps me.", zh: "車子幫助我。", correct: false }
+            ],
+            practice: [
+              { en: "The nurse helps me.", zh: "護理師幫助我。" }
+            ]
+          },
+          {
+            scene: "🏃",
+            qEn: "What can we do in the park to stay healthy?",
+            qZh: "我們在公園可以做什麼來保持健康？",
+            options: [
+              { emoji: "🏃", en: "I run in the park.", zh: "我在公園跑步。", correct: true },
+              { emoji: "💩", en: "Leave dog poop.", zh: "留下狗便便。", correct: false }
+            ],
+            practice: [
+              { en: "I run in the park.", zh: "我在公園跑步。" },
+              { en: "I am healthy!", zh: "我很健康！" }
+            ]
+          },
+          {
+            scene: "❤️",
+            qEn: "Are you a Super Health Hero now?",
+            qZh: "你現在是超級健康小尖兵了嗎？",
+            options: [
+              { emoji: "🦸", en: "Yes! I am a Health Hero!", zh: "是的！我是健康小尖兵！", correct: true },
+              { emoji: "😴", en: "No, not yet.", zh: "不，還沒有。", correct: false }
+            ],
+            practice: [
+              { en: "I am a Super Health Hero!", zh: "我是超級健康小尖兵！" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ========= Storage Keys =========
+    const KEY_PROGRESS = "health_hero_g2_unit3_progress_v2";
+    const KEY_STUDENT = "health_hero_g2_unit3_student_v1";
+    const KEY_SCRIPT_URL = "health_hero_g2_unit3_gas_url_v1";
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let state = {
+      student: loadJson(KEY_STUDENT, null), // { name, className, no }
+      appsScriptUrl: localStorage.getItem(KEY_SCRIPT_URL) || DEFAULT_APPS_SCRIPT_URL,
+      view: loadJson(KEY_STUDENT, null) ? "home" : "login", // "login" | "home" | "mission" | "summary" | "cert"
+      missionId: 1,
+      tab: "vocab", // "vocab" | "quiz"
+      qIndex: 0,
+      qAnswered: false,
+      wrongIndices: [],
+      shuffledOptionsByQ: {}, // { qIdx: [...] }
+      firstTryResults: {},    // { qIdx: true/false }
+      recordings: {},         // { qIdx: { url, base64, mimeType } }
+      isRecording: false,
+      uploadStatus: "",       // "" | "uploading" | "ok" | "error"
+      uploadMessage: "",
+      showAllZh: false,
+      slowSpeed: true,
+      autoSpeak: true,
+      completedMissions: loadJson(KEY_PROGRESS, {}) // { [missionId]: { score, firstTryCount } }
+    };
+
+    // ========= Shuffle Helper (Randomizes option positions!) =========
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareMissionQuiz(mission) {
+      state.shuffledOptionsByQ = {};
+      state.firstTryResults = {};
+      state.recordings = {};
+      state.uploadStatus = "";
+      state.uploadMessage = "";
+      mission.questions.forEach((q, idx) => {
+        state.shuffledOptionsByQ[idx] = shuffleArray(q.options);
+      });
+    }
+
+    // ========= Speech (Web Speech API) =========
+    let activeSpeakBtn = null;
+    function speak(text, btnEl = null) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      if (activeSpeakBtn) activeSpeakBtn.classList.remove("speaking");
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = state.slowSpeed ? 0.72 : 0.95;
+      utter.pitch = 1.05;
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice =
+        voices.find(v => v.lang.startsWith("en-US") && /natural|google|samantha|aria|jenny|zira/i.test(v.name)) ||
+        voices.find(v => v.lang.startsWith("en-US")) ||
+        voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+
+      if (btnEl) {
+        activeSpeakBtn = btnEl;
+        btnEl.classList.add("speaking");
+      }
+      utter.onend = utter.onerror = () => {
+        if (btnEl) btnEl.classList.remove("speaking");
+        if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // ========= Sound Effects =========
+    function playChime(ok) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const freqs = ok ? [523.25, 659.25, 783.99] : [260, 210];
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = ok ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now + i * 0.09);
+          gain.gain.setValueAtTime(0.14, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.24);
+        });
+      } catch {}
+    }
+
+    // ========= Audio Recording (MediaRecorder) =========
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let activeStream = null;
+
+    window.toggleRecording = async function(qIdx) {
+      if (state.isRecording) {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("此瀏覽器不支援麥克風錄音，請改用 Chrome 或 Edge。");
+        return;
+      }
+
+      try {
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+        mediaRecorder = mimeType ? new MediaRecorder(activeStream, { mimeType }) : new MediaRecorder(activeStream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const finalMime = mediaRecorder.mimeType || "audio/webm";
+          const blob = new Blob(audioChunks, { type: finalMime });
+          const url = URL.createObjectURL(blob);
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64 = String(reader.result).split(",")[1] || "";
+            state.recordings[qIdx] = { url, base64, mimeType: finalMime };
+            state.isRecording = false;
+            if (activeStream) {
+              activeStream.getTracks().forEach(t => t.stop());
+              activeStream = null;
+            }
+            render();
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        state.isRecording = true;
+        mediaRecorder.start();
+        render();
+      } catch (err) {
+        state.isRecording = false;
+        alert("無法存取麥克風，請確認已允許瀏覽器使用麥克風權限。\n" + err.message);
+        render();
+      }
+    };
+
+    // ========= Helpers =========
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function zhHtml(zhText) {
+      return `
+        <span class="zh-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="zh-toggle-mini" onclick="revealSingleZh(this)">👁️ 中文</button>
+          <span class="zh-text">${escapeHtml(zhText)}</span>
+        </span>
+      `;
+    }
+
+    window.revealSingleZh = function(btn) {
+      const wrap = btn.closest(".zh-wrap");
+      wrap.classList.toggle("revealed");
+      btn.textContent = wrap.classList.contains("revealed") ? "🙈 隱藏" : "👁️ 中文";
+    };
+
+    // ========= Top Bar Toggles =========
+    window.toggleGlobalZh = function() {
+      state.showAllZh = !state.showAllZh;
+      document.body.classList.toggle("show-all-zh", state.showAllZh);
+      renderTopbar();
+    };
+
+    window.toggleSpeed = function() {
+      state.slowSpeed = !state.slowSpeed;
+      renderTopbar();
+    };
+
+    window.toggleAutoSpeak = function() {
+      state.autoSpeak = !state.autoSpeak;
+      renderTopbar();
+    };
+
+    // ========= Login / Logout =========
+    window.submitLogin = function(e) {
+      e.preventDefault();
+      const className = document.getElementById("login-class").value.trim();
+      const no = document.getElementById("login-no").value.trim();
+      const name = document.getElementById("login-name").value.trim();
+      if (!className || !no || !name) return;
+
+      state.student = { className, no, name };
+      localStorage.setItem(KEY_STUDENT, JSON.stringify(state.student));
+      state.view = "home";
+      render();
+    };
+
+    window.logoutStudent = function() {
+      state.student = null;
+      localStorage.removeItem(KEY_STUDENT);
+      state.view = "login";
+      render();
+    };
+
+    // ========= Teacher Settings Modal =========
+    window.openTeacherSettings = function() {
+      const modalRoot = document.getElementById("modal-root");
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" onclick="closeModal()">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <h2 style="margin-top:0;">⚙️ 教師設定：連結 Google 試算表</h2>
+            <p style="color:#475569; font-size:0.95rem;">
+              請先在「02_二年級_雙語健康課成績」試算表的 <strong>擴充功能 → Apps Script</strong> 貼上 <code>GoogleAppsScript_Code.gs</code> 並部署為「網頁應用程式」，再將取得的網址貼在下方：
+            </p>
+            <div class="form-group">
+              <label for="gas-url-input">Google Apps Script Web App URL</label>
+              <input id="gas-url-input" class="form-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(state.appsScriptUrl)}" />
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button class="pill-btn" onclick="closeModal()">取消</button>
+              <button class="speak-btn" onclick="saveTeacherSettings()">儲存設定</button>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    window.closeModal = function() {
+      document.getElementById("modal-root").innerHTML = "";
+    };
+
+    window.saveTeacherSettings = function() {
+      const val = document.getElementById("gas-url-input").value.trim();
+      state.appsScriptUrl = val;
+      localStorage.setItem(KEY_SCRIPT_URL, val);
+      closeModal();
+      render();
+    };
+
+    // ========= Navigation =========
+    window.goHome = function() {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      if (!state.student) { state.view = "login"; render(); return; }
+      state.view = "home";
+      render();
+    };
+
+    window.openMission = function(id) {
+      if (!state.student) { state.view = "login"; render(); return; }
+      const m = MISSIONS.find(x => x.id === id);
+      prepareMissionQuiz(m);
+      state.view = "mission";
+      state.missionId = id;
+      state.tab = "vocab";
+      state.qIndex = 0;
+      state.qAnswered = false;
+      state.wrongIndices = [];
+      render();
+      if (state.autoSpeak) speak(m.enTitle);
+    };
+
+    window.switchTab = function(tab) {
+      state.tab = tab;
+      render();
+      if (tab === "quiz" && state.autoSpeak) {
+        const m = MISSIONS.find(x => x.id === state.missionId);
+        speak(m.questions[state.qIndex].qEn);
+      }
+    };
+
+    window.openCertificate = function() {
+      if (!state.student) { state.view = "login"; render(); return; }
+      state.view = "cert";
+      render();
+    };
+
+    window.resetProgress = function() {
+      state.completedMissions = {};
+      localStorage.setItem(KEY_PROGRESS, JSON.stringify({}));
+      render();
+    };
+
+    // ========= Quiz Actions =========
+    window.playAllVocab = function() {
+      const m = MISSIONS.find(x => x.id === state.missionId);
+      speak(m.vocab.map(v => v.en).join(". "));
+    };
+
+    window.selectOption = function(optIdx) {
+      if (state.qAnswered) return;
+      const m = MISSIONS.find(x => x.id === state.missionId);
+      const q = m.questions[state.qIndex];
+      const opts = state.shuffledOptionsByQ[state.qIndex] || q.options;
+      const opt = opts[optIdx];
+
+      if (opt.correct) {
+        playChime(true);
+        if (state.firstTryResults[state.qIndex] === undefined) {
+          state.firstTryResults[state.qIndex] = state.wrongIndices.length === 0;
+        }
+        state.qAnswered = true;
+        render();
+        if (state.autoSpeak) {
+          speak(q.practice.map(p => p.en).join(" "));
+        }
+      } else {
+        playChime(false);
+        if (!state.wrongIndices.includes(optIdx)) {
+          state.wrongIndices.push(optIdx);
+        }
+        render();
+        speak("Try again!");
+      }
+    };
+
+    function computeMissionScore(m) {
+      let score = 0;
+      let firstTryCount = 0;
+      m.questions.forEach((_, idx) => {
+        if (state.firstTryResults[idx]) {
+          score += 20;
+          firstTryCount++;
+        } else {
+          score += 10;
+        }
+      });
+      return { score, firstTryCount };
+    }
+
+    window.nextQuestion = function() {
+      const m = MISSIONS.find(x => x.id === state.missionId);
+      if (state.qIndex < m.questions.length - 1) {
+        state.qIndex++;
+        state.qAnswered = false;
+        state.wrongIndices = [];
+        render();
+        if (state.autoSpeak) speak(m.questions[state.qIndex].qEn);
+      } else {
+        const { score, firstTryCount } = computeMissionScore(m);
+        state.completedMissions[m.id] = { score, firstTryCount };
+        localStorage.setItem(KEY_PROGRESS, JSON.stringify(state.completedMissions));
+        state.view = "summary";
+        render();
+      }
+    };
+
+    // ========= Upload Score & Audio Recordings to Google Sheet =========
+    window.uploadMissionResult = async function() {
+      if (!state.appsScriptUrl) {
+        openTeacherSettings();
+        return;
+      }
+      const m = MISSIONS.find(x => x.id === state.missionId);
+      const { score, firstTryCount } = computeMissionScore(m);
+
+      const audioList = m.questions.map((q, idx) => {
+        const rec = state.recordings[idx];
+        return rec ? {
+          questionIndex: idx + 1,
+          sentence: q.practice.map(p => p.en).join(" "),
+          mimeType: rec.mimeType,
+          base64: rec.base64
+        } : null;
+      });
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        className: state.student.className,
+        no: state.student.no,
+        name: state.student.name,
+        missionId: m.id,
+        missionTitle: `${m.zhTitle} (${m.enTitle})`,
+        score,
+        firstTryCount,
+        totalQuestions: m.questions.length,
+        recordings: audioList
+      };
+
+      state.uploadStatus = "uploading";
+      state.uploadMessage = "正在上傳成績與錄音檔到 Google 試算表...";
+      render();
+
+      try {
+        const res = await fetch(state.appsScriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          state.uploadStatus = "ok";
+          state.uploadMessage = "✅ 已成功儲存成績與錄音檔到《02_二年級_雙語健康課成績》！";
+        } else {
+          throw new Error((data && data.error) || "上傳失敗");
+        }
+      } catch (err) {
+        state.uploadStatus = "error";
+        state.uploadMessage = "❌ 上傳失敗：" + err.message + "（請確認 Apps Script 部署網址與權限）";
+      }
+      render();
+    };
+
+    // ========= Renderers =========
+    function renderTopbar() {
+      const el = document.getElementById("topbar-controls");
+      el.innerHTML = `
+        ${state.student ? `
+          <span class="student-chip">
+            👤 ${escapeHtml(state.student.className)} / ${escapeHtml(state.student.no)}號 / ${escapeHtml(state.student.name)}
+            <button style="background:transparent; color:#7c3aed; font-weight:900; padding:0 4px;" title="切換學生" onclick="logoutStudent()">登出</button>
+          </span>
+        ` : ""}
+        <button id="btn-zh-global" class="pill-btn ${state.showAllZh ? "zh-on" : ""}" onclick="toggleGlobalZh()">
+          <span>${state.showAllZh ? "👁️" : "🙈"}</span>
+          <span>${state.showAllZh ? "中文：顯示中" : "中文：隱藏中"}</span>
+        </button>
+        <button class="pill-btn" onclick="toggleSpeed()">
+          <span>${state.slowSpeed ? "🐢" : "🐇"}</span>
+          <span>${state.slowSpeed ? "語速：慢速" : "語速：正常"}</span>
+        </button>
+        <button class="pill-btn ${state.autoSpeak ? "active" : ""}" onclick="toggleAutoSpeak()">
+          <span>🔊</span>
+          <span>${state.autoSpeak ? "自動唸：開" : "自動唸：關"}</span>
+        </button>
+        ${state.student ? `<button class="pill-btn" onclick="openCertificate()"><span>🏆</span><span>證書</span></button>` : ""}
+        <button class="pill-btn" onclick="openTeacherSettings()" title="設定 Google 試算表連線">⚙️</button>
+      `;
+    }
+
+    function render() {
+      renderTopbar();
+      const app = document.getElementById("app");
+      if (state.view === "login") app.innerHTML = renderLogin();
+      else if (state.view === "home") app.innerHTML = renderHome();
+      else if (state.view === "mission") app.innerHTML = renderMission();
+      else if (state.view === "summary") app.innerHTML = renderSummary();
+      else if (state.view === "cert") app.innerHTML = renderCert();
+    }
+
+    function renderLogin() {
+      return `
+        <div class="login-card">
+          <div style="text-align:center; font-size:3rem;">🛡️</div>
+          <h1 style="text-align:center; margin:6px 0 4px; color:#ea580c;">Be a Health Hero!</h1>
+          <p style="text-align:center; color:#475569; font-weight:700; margin-top:0;">學生登入 Student Login</p>
+          <form onsubmit="submitLogin(event)">
+            <div class="form-group">
+              <label for="login-class">Class 班級</label>
+              <input id="login-class" class="form-input" type="text" placeholder="例如：201 或 二年甲班" required />
+            </div>
+            <div class="form-group">
+              <label for="login-no">No. 座號</label>
+              <input id="login-no" class="form-input" type="text" placeholder="例如：05" required />
+            </div>
+            <div class="form-group">
+              <label for="login-name">Name 姓名</label>
+              <input id="login-name" class="form-input" type="text" placeholder="請輸入你的名字" required />
+            </div>
+            <button type="submit" class="next-btn">START 開始任務 🚀</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const doneCount = Object.keys(state.completedMissions).length;
+      return `
+        <section class="hero-card">
+          <h1 class="hero-title">Be a Health Hero! 成為健康小尖兵</h1>
+          <div class="hero-sub">
+            <button class="speak-btn" onclick="speak('Be a Health Hero! My 6 Healthy Living Missions.', this)">🔊 聽英文</button>
+            <span>My 6 Healthy Living Missions</span>
+            ${zhHtml("我的 6 個健康生活挑戰")}
+          </div>
+          <div class="progress-banner">
+            <span>🏅 已完成任務：${doneCount} / ${MISSIONS.length}</span>
+          </div>
+        </section>
+
+        <section class="mission-grid">
+          ${MISSIONS.map(m => {
+            const record = state.completedMissions[m.id];
+            const isDone = Boolean(record);
+            return `
+              <article class="mission-card ${isDone ? "completed" : ""}">
+                <span class="mission-badge-tag">
+                  ${isDone ? `✅ PASS (${record.score} 分)` : `Mission ${m.id}`}
+                </span>
+                <div class="mission-icon">${m.emoji}</div>
+                <h2 class="mission-en">${escapeHtml(m.enTitle)}</h2>
+                <div>${zhHtml(m.zhTitle)}</div>
+                <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+                  <button class="speak-btn icon-only" title="Listen" onclick="speak('${escapeAttr(m.enTitle)}', this)">🔊</button>
+                  <button class="mission-start-btn" onclick="openMission(${m.id})">
+                    ${isDone ? "再玩一次 Play Again" : "START 開始任務"}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function renderMission() {
+      const m = MISSIONS.find(x => x.id === state.missionId);
+      return `
+        <div class="mission-header">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button class="pill-btn" onclick="goHome()">⬅️ 回任務地圖</button>
+            <span style="font-size:2rem;">${m.emoji}</span>
+            <div>
+              <div style="font-size:1.3rem; font-weight:900;">${escapeHtml(m.enTitle)}</div>
+              <div>${zhHtml(m.zhTitle)}</div>
+            </div>
+          </div>
+          <button class="speak-btn" onclick="speak('${escapeAttr(m.enTitle)}', this)">🔊 聽標題</button>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn ${state.tab === "vocab" ? "active" : ""}" onclick="switchTab('vocab')">
+            <span>📖</span>
+            <span>單字與句型 (Word Box)</span>
+          </button>
+          <button class="tab-btn ${state.tab === "quiz" ? "active" : ""}" onclick="switchTab('quiz')">
+            <span>🎯</span>
+            <span>任務問答挑戰 (5 Questions)</span>
+          </button>
+        </div>
+
+        ${state.tab === "vocab" ? renderVocabTab(m) : renderQuizTab(m)}
+      `;
+    }
+
+    function renderVocabTab(m) {
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.2rem;">✨ Word Box（點卡片聽發音）</h2>
+          <button class="speak-btn" onclick="playAllVocab()">🔊 全部單字唸一遍</button>
+        </div>
+
+        <div class="vocab-grid">
+          ${m.vocab.map(v => `
+            <div class="vocab-card" onclick="speak('${escapeAttr(v.en)}', this.querySelector('.speak-btn'))">
+              <div class="vocab-emoji">${v.emoji}</div>
+              <div class="vocab-word">${escapeHtml(v.en)}</div>
+              <button type="button" class="speak-btn icon-only" onclick="event.stopPropagation(); speak('${escapeAttr(v.en)}', this)">🔊</button>
+              <div>${zhHtml(v.zh)}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <h2 style="margin:28px 0 8px; font-size:1.2rem;">💬 Sentence Practice（句型練習）</h2>
+        <div class="sentence-list">
+          ${m.keySentences.map(s => `
+            <div class="sentence-card">
+              <div>
+                <div class="sentence-en">${escapeHtml(s.en)}</div>
+                <div style="margin-top:6px;">${zhHtml(s.zh)}</div>
+              </div>
+              <button class="speak-btn" onclick="speak('${escapeAttr(s.en)}', this)">🔊 聽句子</button>
+            </div>
+          `).join("")}
+        </div>
+
+        <button class="next-btn" style="margin-top:24px;" onclick="switchTab('quiz')">
+          準備好了！進入 5 題挑戰 🎯
+        </button>
+      `;
+    }
+
+    function renderQuizTab(m) {
+      const q = m.questions[state.qIndex];
+      const opts = state.shuffledOptionsByQ[state.qIndex] || q.options;
+      const rec = state.recordings[state.qIndex];
+
+      return `
+        <div class="quiz-card">
+          <div class="quiz-progress">
+            <span style="font-weight:900; color:#475569;">Question ${state.qIndex + 1} / ${m.questions.length}</span>
+            <div class="dots">
+              ${m.questions.map((_, idx) => {
+                let cls = "dot";
+                if (idx < state.qIndex || (idx === state.qIndex && state.qAnswered)) cls += " done";
+                else if (idx === state.qIndex) cls += " current";
+                return `<span class="${cls}"></span>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-top">
+              <div class="question-scene">${q.scene}</div>
+              <div style="flex:1;">
+                <p class="question-en">${escapeHtml(q.qEn)}</p>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <button class="speak-btn" onclick="speak('${escapeAttr(q.qEn)}', this)">🔊 聽問題</button>
+                  ${zhHtml(q.qZh)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="options-grid">
+            ${opts.map((opt, idx) => {
+              let cls = "option-card";
+              if (state.qAnswered && opt.correct) cls += " correct";
+              else if (state.wrongIndices.includes(idx)) cls += " wrong";
+              return `
+                <div class="${cls}">
+                  <div class="option-main" onclick="selectOption(${idx})">
+                    <span class="option-emoji">${opt.emoji}</span>
+                    <span class="option-en">${escapeHtml(opt.en)}</span>
+                  </div>
+                  <div class="option-actions">
+                    <button type="button" class="speak-btn" onclick="speak('${escapeAttr(opt.en)}', this)">🔊 聽選項</button>
+                    ${zhHtml(opt.zh)}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${state.qAnswered ? `
+            <div class="practice-reveal">
+              <div class="practice-title">🎉 答對了！跟著唸一遍並錄音 (Sentence Practice & Recording)：</div>
+              ${q.practice.map(p => `
+                <div class="practice-item">
+                  <div>
+                    <div class="practice-en">${escapeHtml(p.en)}</div>
+                    <div style="margin-top:4px;">${zhHtml(p.zh)}</div>
+                  </div>
+                  <button class="speak-btn" onclick="speak('${escapeAttr(p.en)}', this)">🔊 聽示範</button>
+                </div>
+              `).join("")}
+
+              <div class="recorder-box">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <button class="rec-btn ${state.isRecording ? "recording" : ""}" onclick="toggleRecording(${state.qIndex})">
+                    ${state.isRecording ? "⏹️ 停止錄音" : (rec ? "🔄 重新錄音" : "🎤 開始錄音")}
+                  </button>
+                  <span style="font-weight:700; color:#475569;">
+                    ${state.isRecording ? "錄音中... 請大聲唸出上面的句子！" : (rec ? "✅ 已錄音完成，可以播放聽聽看！" : "按下錄音按鈕，唸出上面的英文句子")}
+                  </span>
+                </div>
+                ${rec ? `<audio controls src="${rec.url}" style="height:38px;"></audio>` : ""}
+              </div>
+
+              <button class="next-btn" onclick="nextQuestion()" ${state.isRecording ? "disabled" : ""}>
+                ${state.qIndex < m.questions.length - 1 ? "下一題 Next Question ➡️" : "完成本任務！查看成績與錄音 📊"}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const m = MISSIONS.find(x => x.id === state.missionId);
+      const { score, firstTryCount } = computeMissionScore(m);
+      const recCount = Object.keys(state.recordings).length;
+
+      return `
+        <div class="summary-card">
+          <div style="text-align:center;">
+            <div style="font-size:3rem;">🎉</div>
+            <h1 style="margin:4px 0; color:#ea580c;">${escapeHtml(m.enTitle)} 完成！</h1>
+            <p style="font-weight:800; color:#475569; margin:4px 0;">
+              學生：${escapeHtml(state.student.className)} / ${escapeHtml(state.student.no)} 號 / ${escapeHtml(state.student.name)}
+            </p>
+            <div class="score-pill">
+              <span>🏆 成績：${score} 分</span>
+              <span style="font-size:1rem;">（一次答對 ${firstTryCount} / ${m.questions.length} 題 · 已錄音 ${recCount} 題）</span>
+            </div>
+          </div>
+
+          <h2 style="margin:12px 0; font-size:1.15rem;">🎤 我的句子練習與錄音回顧：</h2>
+          ${m.questions.map((q, idx) => {
+            const rec = state.recordings[idx];
+            const sentence = q.practice.map(p => p.en).join(" ");
+            const firstTry = state.firstTryResults[idx];
+            return `
+              <div class="summary-row">
+                <div style="flex:1; min-width:220px;">
+                  <div style="font-weight:900; color:#0f172a;">
+                    Q${idx + 1}. ${escapeHtml(sentence)}
+                    <span style="font-size:0.85rem; margin-left:6px; color:${firstTry ? "#16a34a" : "#d97706"};">
+                      ${firstTry ? "✅ 一次答對 (+20)" : "⭐ 再試答對 (+10)"}
+                    </span>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  ${rec ? `
+                    <audio controls src="${rec.url}" style="height:36px;"></audio>
+                    <a class="pill-btn" style="text-decoration:none;" href="${rec.url}" download="${escapeHtml(state.student.className)}_${escapeHtml(state.student.no)}_${escapeHtml(state.student.name)}_M${m.id}_Q${idx+1}.webm">⬇️ 下載</a>
+                  ` : `<span style="color:#94a3b8; font-weight:700;">（未錄音）</span>`}
+                </div>
+              </div>
+            `;
+          }).join("")}
+
+          <div style="margin-top:20px; padding:16px; background:#f0f9ff; border:2px solid #bae6fd; border-radius:18px; text-align:center;">
+            <button class="next-btn" style="margin-top:0; background:#0284c7; box-shadow:0 5px 0 #0369a1;" onclick="uploadMissionResult()" ${state.uploadStatus === "uploading" ? "disabled" : ""}>
+              ☁️ 上傳成績與錄音檔到《02_二年級_雙語健康課成績》
+            </button>
+            ${state.uploadMessage ? `
+              <p style="margin:10px 0 0; font-weight:800; color:${state.uploadStatus === "ok" ? "#15803d" : (state.uploadStatus === "error" ? "#dc2626" : "#0369a1")};">
+                ${escapeHtml(state.uploadMessage)}
+              </p>
+            ` : ""}
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+            <button class="pill-btn" style="flex:1; justify-content:center; padding:12px;" onclick="goHome()">⬅️ 回到任務地圖</button>
+            ${Object.keys(state.completedMissions).length === MISSIONS.length ? `
+              <button class="pill-btn zh-on" style="flex:1; justify-content:center; padding:12px;" onclick="openCertificate()">🏆 領取榮譽證書</button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCert() {
+      const doneCount = Object.keys(state.completedMissions).length;
+      const allDone = doneCount === MISSIONS.length;
+      const badgeNames = ["Cleanliness", "Sorting", "Hygiene", "Streets", "Public Spirit", "Health Resources"];
+      return `
+        <div class="cert-card" style="text-align:center;">
+          <div style="font-size:3rem;">🏆</div>
+          <h1 style="margin:6px 0; color:#b45309; font-size:2rem;">
+            ${allDone ? "Mission Complete! 恭喜完成任務！" : "榮譽證書收集進度"}
+          </h1>
+          <p style="font-weight:800; color:#5b21b6;">
+            學生：${escapeHtml(state.student.className)} / ${escapeHtml(state.student.no)} 號 / ${escapeHtml(state.student.name)}
+          </p>
+          <p style="font-size:1.15rem; font-weight:800; color:#475569;">
+            ${allDone ? "You are a Super Health Hero!" : `已完成 ${doneCount} / ${MISSIONS.length} 個任務`}
+          </p>
+          <div style="display:flex; justify-content:center; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="speak-btn" onclick="speak('Mission Complete! You are a Super Health Hero! Let us live a healthy life with your family today!', this)">🔊 聽祝賀語音</button>
+            ${zhHtml("你已經是超級健康小尖兵！今天開始，跟著家人一起實踐健康生活吧！")}
+          </div>
+
+          <div class="cert-badges">
+            ${MISSIONS.map((m, idx) => {
+              const rec = state.completedMissions[m.id];
+              const earned = Boolean(rec);
+              return `
+                <div class="cert-badge ${earned ? "earned" : ""}" onclick="openMission(${m.id})" style="cursor:pointer;">
+                  <div style="font-size:2.2rem;">${earned ? m.emoji : "🔒"}</div>
+                  <div style="font-size:0.95rem; margin-top:4px;">${badgeNames[idx]}</div>
+                  <div style="font-size:0.8rem; color:${earned ? "#15803d" : "#94a3b8"};">
+                    ${earned ? `PASS (${rec.score}分)` : "未完成"}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
+            <button class="pill-btn" onclick="goHome()">⬅️ 回到任務地圖</button>
+            <button class="pill-btn" onclick="resetProgress()">🔄 重新挑戰全部任務</button>
+          </div>
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
